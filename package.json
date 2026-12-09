@@ -1,0 +1,17 @@
+{
+  "name": "sample-backend",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "u-server 샘플 백엔드: 배포·마이그레이션·DB·로그 흐름 검증용",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node src/server.js",
+    "migrate": "node-pg-migrate up --migrations-dir migrations --no-check-order",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "node-pg-migrate": "9.0.0",
+    "pg": "8.23.1"
+  }
+}
