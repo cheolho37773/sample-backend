@@ -22,7 +22,7 @@
 5. `git tag vX.Y.Z && git push origin vX.Y.Z`
 6. `gh run watch` 로 워크플로 성공 확인 (실패하면 로그를 보고 보고, 임의 재시도 금지)
 7. `infra-apps`에 `deploy(sample/<comp>): vX.Y.Z` 커밋이 생겼는지 확인
-8. `kubectl --context agent-sample -n svc-sample get pods,jobs` 로 새 버전·migration Job 확인 + `curl -fsS -o /dev/null -w "%{http_code}\n" https://sample.jsnspace.com/` 200 확인 → 결과 보고
+8. `kubectl --context agent-sample -n svc-sample get pods,jobs` 로 새 버전·migration Job 확인 → 결과 보고 (sample은 외부 공개 종료, 2026-12-10)
 
 롤백: `infra-apps`에서 해당 deploy 커밋을 되돌리는 PR (`change/sample/rollback-…` 브랜치). 롤백 뒤에는 역대 최고보다 높은 버전만 다시 배포된다.
 
@@ -32,7 +32,7 @@
 - 상태: `kubectl --context agent-sample -n svc-sample get pods`, `kubectl --context agent-sample -n svc-sample logs …`, `kubectl --context agent-sample top pods -n svc-sample`
 
 ## 앱 코드 규칙 (외부 공개, infra docs/05 §6 ⑥ 실측)
-- 외부 주소: `https://sample.jsnspace.com` (Cloudflare → 터널 → NGINX). 외부 접속은 **항상 https**
+- 외부 주소: sample은 **공개 종료**(검증 완료, 2026-12-10). 다시 공개하면 `https://sample.jsnspace.com`. 외부 접속은 **항상 https**
 - 사용자 IP는 `X-Real-IP`(또는 `CF-Connecting-IP`)만 쓴다. `X-Forwarded-For`의 앞쪽 값은 사용자가 위조할 수 있으니 쓰지 않는다
 - `X-Forwarded-Proto`는 항상 `http`로 들어온다 → 이 값으로 https 여부를 판단하지 않는다 (필요하면 `CF-Visitor`의 `scheme`)
 - 업로드는 95MB 이하 (초과 시 NGINX 413). `/api` 경로는 IP당 10초 100회 초과 시 Cloudflare가 10초 차단(429, 모든 서비스 공유)
